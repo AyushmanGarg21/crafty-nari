@@ -1,0 +1,111 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  name         String?
+  isAdmin      Boolean   @default(false)
+  isBlocked    Boolean   @default(false)
+  addresses    Address[]
+  orders       Order[]
+  createdAt    DateTime  @default(now())
+}
+
+model Address {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tag          String   // e.g. "Home", "Work"
+  street       String
+  city         String
+  state        String
+  postalCode   String   // 6-digit pin code
+  country      String   @default("India")
+  isDefault    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model OtpCode {
+  id        String   @id @default(uuid())
+  email     String
+  code      String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id           String    @id @default(uuid())
+  name         String    @unique
+  description  String?
+  imageUrl     String
+  bannerUrl    String?
+  products     Product[]
+  createdAt    DateTime  @default(now())
+}
+
+model Product {
+  id             String      @id @default(uuid())
+  categoryId     String
+  category       Category    @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  name           String
+  price          Float
+  description    String
+  images         String[]    // List of public image URLs/paths
+  stockRemaining Int         @default(0)
+  size           String?
+  weight         String?
+  isFeatured     Boolean     @default(false)
+  reviews        Review[]
+  createdAt      DateTime    @default(now())
+}
+
+model Review {
+  id          String   @id @default(uuid())
+  productId   String
+  product     Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userName    String
+  userEmail   String
+  rating      Int      // 1 to 5 stars
+  text        String
+  isApproved  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model Order {
+  id          String      @id @default(uuid())
+  userId      String
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items       Json        // Array of { productId, name, price, quantity, image }
+  totalPrice  Float
+  status      String      // "Placed", "Preparing", "Ready", "OutForDelivery", "Delivered"
+  adminNotes  String?
+  createdAt   DateTime    @default(now())
+}
+
+model Banner {
+  id              String   @id @default(uuid())
+  desktopImageUrl String
+  mobileImageUrl  String?
+  title           String
+  subtitle        String?
+  linkUrl         String?
+  order           Int      @default(0)
+}
+
+model Settings {
+  id            String   @id @default("global_settings")
+  whatsappPhone String   // e.g. "+91XXXXXXXXXX"
+  supportEmail  String
+  contactPhone  String
+  instagramUrl  String
+  facebookUrl   String?
+  shopAddress   String?
+}

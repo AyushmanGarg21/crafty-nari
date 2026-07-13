@@ -1,0 +1,228 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--border-soft);
+  z-index: 100;
+  transition: background var(--transition-fast);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  gap: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--primary-rose);
+  box-shadow: 0 2px 8px rgba(236, 72, 153, 0.15);
+  transition: transform var(--transition-fast);
+}
+.logo:hover {
+  transform: rotate(10deg) scale(1.05);
+}
+
+.brandName {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: -0.5px;
+}
+
+.brandName span {
+  color: var(--primary-rose);
+}
+
+.searchForm {
+  flex: 1;
+  max-width: 450px;
+  position: relative;
+}
+
+.searchInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 1rem 0 2.5rem;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 50px;
+  font-size: 0.9rem;
+  background-color: var(--primary-rose-soft);
+  color: var(--text-dark);
+  transition: all var(--transition-fast);
+}
+.searchInput:focus {
+  border-color: var(--primary-rose);
+  background-color: var(--bg-white);
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.08);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+  font-size: 1rem;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.navLink {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  position: relative;
+  padding: 0.25rem 0;
+}
+.navLink:hover {
+  color: var(--primary-rose);
+}
+.navLink::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-rose);
+  transition: width var(--transition-fast);
+}
+.navLink:hover::after {
+  width: 100%;
+}
+
+.activeLink {
+  color: var(--primary-rose);
+}
+.activeLink::after {
+  width: 100%;
+}
+
+.userMenu {
+  position: relative;
+}
+
+.avatarBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--bg-white);
+  border: 1.5px solid var(--border-soft);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  box-shadow: var(--shadow-delicate);
+  transition: all var(--transition-fast);
+}
+.avatarBtn:hover {
+  border-color: var(--primary-rose);
+  transform: translateY(-1px);
+}
+
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 190px;
+  background: var(--bg-white);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  box-shadow: var(--shadow-medium);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: all var(--transition-medium);
+}
+
+.dropdownActive,
+.dropdown:focus-within {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdownItem {
+  padding: 0.6rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 8px;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition-fast);
+}
+.dropdownItem:hover {
+  background-color: var(--primary-rose-light);
+  color: var(--primary-rose);
+}
+
+.dropdownDivider {
+  height: 1px;
+  background-color: var(--border-soft);
+  margin: 0.25rem 0;
+}
+
+.logoutBtn {
+  color: hsl(0, 75%, 60%);
+}
+.logoutBtn:hover {
+  background-color: hsl(0, 100%, 97.5%);
+  color: hsl(0, 75%, 50%);
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .brandName {
+    display: none;
+  }
+  .searchForm {
+    max-width: 100%;
+    order: 3;
+    flex-basis: 100%;
+  }
+  .navbar {
+    height: auto;
+    padding: 0.75rem 0;
+  }
+  .container {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .navLinks {
+    gap: 1rem;
+  }
+}

@@ -46,7 +46,9 @@ export default function Profile() {
   // Sync profile name with user context
   useEffect(() => {
     if (user) {
-      setProfileName(user.name || '');
+      Promise.resolve().then(() => {
+        setProfileName(user.name || '');
+      });
     }
   }, [user]);
 

@@ -164,3 +164,29 @@ export async function PUT(request) {
     return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
+
+export async function DELETE(request) {
+  try {
+    const user = await getUserFromSession(cookies());
+    if (!user || !user.isAdmin) {
+      return NextResponse.json({ error: 'Forbidden. Admin privileges required.' }, { status: 403 });
+    }
+
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get('id');
+
+    if (!id) {
+      return NextResponse.json({ error: 'Order ID is required' }, { status: 400 });
+    }
+
+    await prisma.order.delete({
+      where: { id }
+    });
+
+    return NextResponse.json({ success: true, message: 'Order deleted successfully' });
+  } catch (error) {
+    console.error('[Orders DELETE Error] Failed to delete order:', error);
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+  }
+}
+

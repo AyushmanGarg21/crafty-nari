@@ -22,15 +22,17 @@ export default function AuthModal() {
   // Clear states when modal opens/closes
   useEffect(() => {
     if (!authModalOpen) {
-      setStep(1);
-      setEmail('');
-      setCode('');
-      setPassword('');
-      setIsAdmin(false);
-      setError('');
-      setLoading(false);
+      Promise.resolve().then(() => {
+        setStep(1);
+        setEmail('');
+        setCode('');
+        setPassword('');
+        setIsAdmin(false);
+        setError('');
+        setLoading(false);
+        setTimer(0);
+      });
       if (timerRef.current) clearInterval(timerRef.current);
-      setTimer(0);
     }
   }, [authModalOpen]);
 

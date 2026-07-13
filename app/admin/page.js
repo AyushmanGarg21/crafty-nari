@@ -175,7 +175,9 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     if (user?.isAdmin) {
-      loadDashboardData();
+      Promise.resolve().then(() => {
+        loadDashboardData();
+      });
     }
   }, [user, orderStatusFilter, orderSearchQuery, userSearchQuery]);
 
@@ -192,7 +194,8 @@ export default function AdminDashboard() {
     if (!confirm('Are you sure you want to delete this item? This action is permanent.')) return;
     setActionLoading(true);
     try {
-      const res = await fetch(`${apiPath}?id=${id}`, { method: 'DELETE' });
+      const url = apiPath === '/api/products' ? `/api/products/${id}` : `${apiPath}?id=${id}`;
+      const res = await fetch(url, { method: 'DELETE' });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to delete');
       await loadDashboardData();

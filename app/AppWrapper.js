@@ -19,8 +19,10 @@ function RouteProgressBarInner() {
 
   useEffect(() => {
     // Start progress on route change
-    setVisible(true);
-    setProgress(0);
+    Promise.resolve().then(() => {
+      setVisible(true);
+      setProgress(0);
+    });
 
     // Quickly animate to ~85%
     timerRef.current = setInterval(() => {

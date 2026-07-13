@@ -17,13 +17,10 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [latestOtp, setLatestOtp] = useState(''); // Dev HUD OTP capture
-  const [isDevMode, setIsDevMode] = useState(false);
+  const [isDevMode, setIsDevMode] = useState(process.env.NODE_ENV === 'development');
 
   // Initialize: fetch user details & global settings
   useEffect(() => {
-    // Determine if we are in dev mode
-    setIsDevMode(process.env.NODE_ENV === 'development');
-    
     async function init() {
       try {
         // Fetch settings

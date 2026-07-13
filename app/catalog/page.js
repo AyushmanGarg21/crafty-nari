@@ -23,8 +23,10 @@ function CatalogContent() {
 
   // Sync state when URL params change (e.g. from global header search input)
   useEffect(() => {
-    setSelectedCategory(searchParams.get('categoryId') || '');
-    setSearchQuery(searchParams.get('q') || '');
+    Promise.resolve().then(() => {
+      setSelectedCategory(searchParams.get('categoryId') || '');
+      setSearchQuery(searchParams.get('q') || '');
+    });
   }, [searchParams]);
 
   // Fetch filtered lists from backend API endpoints

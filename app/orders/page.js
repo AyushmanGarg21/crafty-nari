@@ -57,8 +57,10 @@ function TrackingContent() {
   // Run automatically if redirect parameter exists
   useEffect(() => {
     if (initialId) {
-      setOrderId(initialId);
-      fetchOrderDetails(initialId);
+      Promise.resolve().then(() => {
+        setOrderId(initialId);
+        fetchOrderDetails(initialId);
+      });
     }
   }, [initialId]);
 
@@ -196,7 +198,7 @@ function TrackingContent() {
               <h4 className={styles.panelSectionTitle}>Customer Details</h4>
               <div className={styles.customerCard}>
                 <p style={{ marginBottom: '0.5rem' }}>Name: <strong>{order.user.name || 'Valued Customer'}</strong></p>
-                <p>Contact Phone: <strong>{order.user.phoneNumber}</strong></p>
+                <p>Contact Email: <strong>{order.user.email}</strong></p>
                 <div style={{ borderTop: '1px solid var(--border-soft)', padding: '0.75rem 0 0 0', marginTop: '0.75rem', fontSize: '0.8rem', color: 'var(--text-light)' }}>
                   Need to change address? Send enquiry to Crafty Nari with your Order ID on WhatsApp.
                 </div>

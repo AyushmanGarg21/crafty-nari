@@ -578,8 +578,9 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className={`${styles.adminLayout} container animate-fade-in`}>
-      {/* Sidebar Navigation */}
+    <>
+      <div className={`${styles.adminLayout} container animate-fade-in`}>
+        {/* Sidebar Navigation */}
       <aside className={styles.sidebar}>
         <h3 className={styles.sidebarTitle}>Admin Panel</h3>
         <button className={`${styles.sidebarBtn} ${activeTab === 'overview' ? styles.sidebarBtnActive : ''}`} onClick={() => setActiveTab('overview')}>Overview</button>
@@ -1049,6 +1050,8 @@ export default function AdminDashboard() {
 
       </div>
 
+      </div>
+
       {/* Editor & Manager Overlay Modals */}
       <div className={`${styles.modalOverlay} ${isModalOpen ? styles.modalOverlayActive : ''}`} onClick={() => setIsModalOpen(false)}>
         <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
@@ -1295,6 +1298,6 @@ export default function AdminDashboard() {
 
         </div>
       </div>
-    </div>
+    </>
   );
 }

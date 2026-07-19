@@ -221,8 +221,9 @@ export default function Profile() {
   };
 
   return (
-    <div className={`${styles.profileWrapper} container animate-fade-in`}>
-      {/* Profile summary banner */}
+    <>
+      <div className={`${styles.profileWrapper} container animate-fade-in`}>
+        {/* Profile summary banner */}
       <div className={styles.profileHeader}>
         <h1 className={styles.nameHeader}>{user.name || 'Valued Customer'}</h1>
         <p className={styles.phoneHeader}>{user.email}</p>
@@ -384,6 +385,8 @@ export default function Profile() {
         </div>
       )}
 
+      </div>
+
       {/* Add / Edit Address Modal Overlay */}
       <div className={`${styles.modalOverlay} ${isModalOpen ? styles.modalOverlayActive : ''}`} onClick={() => setIsModalOpen(false)}>
         <div className={styles.addressModal} onClick={(e) => e.stopPropagation()}>
@@ -473,6 +476,6 @@ export default function Profile() {
           </form>
         </div>
       </div>
-    </div>
+    </>
   );
 }

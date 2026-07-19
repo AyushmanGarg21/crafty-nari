@@ -85,9 +85,11 @@ export default function Navbar() {
                   </svg>
                 </button>
                 <div className={`${styles.dropdown} ${dropdownOpen ? styles.dropdownActive : ''}`}>
-                  <Link href="/profile" className={styles.dropdownItem}>
-                    Profile Settings
-                  </Link>
+                  {!user.isAdmin && (
+                    <Link href="/profile" className={styles.dropdownItem}>
+                      Profile Settings
+                    </Link>
+                  )}
                   {user.isAdmin && (
                     <Link href="/admin" className={styles.dropdownItem}>
                       Admin Dashboard

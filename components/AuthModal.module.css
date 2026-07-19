@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 200;
+  z-index: 99999;
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition-medium);
